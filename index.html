@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banyan Tree Cafe — Ballard Estate, Fort, Mumbai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161412;
+    --paper:#f4efe6;
+    --paper-2:#eae2d4;
+    --rust:#b5502e;
+    --line: rgba(22,20,18,0.14);
+    --serif: 'Fraunces', serif;
+    --sans: 'Jost', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  
+  /* MOBILE OVERFLOW FIXES */
+  html {
+    scroll-behavior:smooth;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    overflow-x:hidden;
+    max-width: 100vw;
+    width: 100%;
+  }
+
+  /* grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:200;
+    opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 6vw;}
+
+  /* NAV */
+  nav{
+    position:absolute; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 6vw;
+    mix-blend-mode:difference;
+    color:#fff;
+  }
+  .logo{font-family:var(--serif); font-size:22px; letter-spacing:0.5px; font-style:italic;}
+  .nav-links{display:flex; gap:36px; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;}
+  .nav-links a{position:relative; padding-bottom:4px;}
+  .nav-links a::after{content:"";position:absolute; left:0; bottom:0; width:0; height:1px; background:currentColor; transition:width .35s ease;}
+  .nav-links a:hover::after{width:100%;}
+  @media(max-width:700px){.nav-links{display:none;}}
+
+  /* HERO */
+  header.hero{
+    height:100vh; min-height:640px;
+    position:relative;
+    display:flex; align-items:flex-end;
+    overflow: hidden;
+    width: 100%;
+  }
+  
+  .hero-video {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(20,18,15,.2) 0%, rgba(15,13,11,.85) 100%);
+    z-index: 2;
+  }
+  
+  .hero-inner{
+    width:100%;
+    padding:0 6vw 80px; 
+    color:var(--paper);
+    position: relative;
+    z-index: 3;
+  }
+  .pov-text {
+    font-family: var(--serif);
+    font-size: 20px;
+    opacity: 0.85;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:4px; text-transform:uppercase; opacity:.85;
+    display:flex; align-items:center; gap:14px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:38px; height:1px; background:var(--paper);}
+  
+  h1.title{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(42px, 9vw, 118px); 
+    line-height:0.94;
+    letter-spacing:-1px;
+    max-width:900px;
+  }
+  h1.title em{font-style:italic; font-weight:300; color:var(--rust);}
+  .hero-sub{
+    margin-top:24px; max-width:460px; font-size:16px; line-height:1.7; opacity:.9; font-weight:300;
+  }
+  .hero-cta{
+    margin-top:38px; display:flex; gap:18px; flex-wrap:wrap; align-items:center;
+  }
+  .btn{
+    padding:15px 32px; border-radius:100px; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    border:1px solid var(--paper); transition:all .35s ease;
+    display:inline-block;
+  }
+  .btn.solid{background:var(--paper); color:var(--ink);}
+  .btn.solid:hover{background:transparent; color:var(--paper);}
+  .btn.ghost:hover{background:var(--paper); color:var(--ink);}
+  .scroll-cue{
+    position:absolute; right:6vw; bottom:40px; writing-mode:vertical-rl;
+    color:var(--paper); font-size:11px; letter-spacing:3px; text-transform:uppercase; opacity:.7;
+    display:flex; align-items:center; gap:10px;
+    z-index: 3;
+  }
+  .scroll-cue::after{content:""; width:1px; height:50px; background:var(--paper); opacity:.6;}
+
+  /* SECTION HEADERS */
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:20px;
+    margin-bottom:56px; flex-wrap:wrap;
+  }
+  .tag{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--rust); margin-bottom:14px; display:block;
+  }
+  h2.h-serif{
+    font-family:var(--serif); font-weight:500; font-size:clamp(34px,4.2vw,56px); letter-spacing:-0.5px;
+  }
+  .section-note{max-width:320px; font-size:14px; line-height:1.7; opacity:.7; padding-bottom:6px;}
+
+  section{padding:130px 0;}
+  @media(max-width:700px){ section{padding:80px 0;} } 
+
+  /* ABOUT */
+  .about{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;
+  }
+  .about-img{
+    aspect-ratio: 4/5; overflow:hidden; border-radius:2px; position:relative;
+  }
+  .about-img img{width:100%; height:100%; object-fit:cover;}
+  
+  .about-text p{font-size:17px; line-height:1.85; font-weight:300; margin-bottom:22px; opacity:.85;}
+  
+  .stat-row{display:flex; gap:50px; margin-top:40px; padding-top:36px; border-top:1px solid var(--line); flex-wrap: wrap;}
+  .stat b{font-family:var(--serif); font-size:38px; display:block; font-weight:500;}
+  .stat span{font-size:12px; letter-spacing:1px; text-transform:uppercase; opacity:.6; margin-top: 4px; display: block;}
+  @media(max-width:820px){
+    .about{grid-template-columns:1fr; gap: 40px;} 
+    .stat-row{gap: 30px;}
+  }
+
+  /* MENU */
+  .menu-section{background:var(--ink); color:var(--paper);}
+  .menu-section .tag{color:#e8a37c;}
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:0 90px;
+  }
+  .menu-cat{margin-bottom:50px;}
+  .menu-cat h3{
+    font-family:var(--serif); font-style:italic; font-weight:400; font-size:22px;
+    color:#e8a37c; margin-bottom:24px; padding-bottom:12px; border-bottom:1px solid rgba(244,239,230,.2);
+  }
+  .menu-item{
+    display:flex; justify-content:space-between; gap:20px; padding:14px 0;
+    border-bottom:1px dashed rgba(244,239,230,.14);
+  }
+  .menu-item .mi-name{font-size:16.5px; font-weight:400;}
+  .menu-item .mi-desc{font-size:12.5px; opacity:.55; margin-top:5px; font-weight:300; max-width:340px;}
+  .menu-item .mi-price{font-family:var(--serif); font-size:16px; white-space:nowrap; color:#e8a37c;}
+  @media(max-width:820px){.menu-grid{grid-template-columns:1fr;}}
+
+  /* GALLERY */
+  .gallery{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:200px 200px; gap:14px;
+  }
+  .gallery figure{overflow:hidden; position:relative;}
+  .gallery img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .gallery figure:hover img{transform:scale(1.08);}
+  
+  .gallery figure:nth-child(1){grid-column:span 2; grid-row:span 2;}
+  .gallery figure:nth-child(4){grid-column:span 2;}
+  @media(max-width:820px){
+    .gallery{grid-template-columns:repeat(2,1fr); grid-template-rows:auto;}
+    .gallery figure:nth-child(1){grid-column:span 2; grid-row:span 1; height:280px;}
+    .gallery figure{height:180px;}
+  }
+
+  /* REVIEWS */
+  .reviews-wrap{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:34px;
+  }
+  .review-card{
+    background:var(--paper-2); padding:38px 32px; border-radius:2px; position:relative;
+  }
+  .review-card .stars{color:var(--rust); font-size:14px; letter-spacing:3px; margin-bottom:18px;}
+  .review-card p.quote{font-family:var(--serif); font-style:italic; font-size:19px; line-height:1.55; margin-bottom:22px;}
+  .review-card .who{font-size:12px; letter-spacing:1.5px; text-transform:uppercase; opacity:.6;}
+  @media(max-width:900px){.reviews-wrap{grid-template-columns:1fr;}}
+
+  /* VISIT / FOOTER CTA */
+  .visit{
+    background: linear-gradient(180deg, rgba(20,18,15,.55), rgba(15,13,11,.85)), url('Bsitting3.jpg') center/cover;
+    color:var(--paper); text-align:center; padding:160px 0;
+  }
+  .visit h2{font-family:var(--serif); font-weight:500; font-size:clamp(36px,6vw,72px); margin-bottom:22px;}
+  .visit p{font-size:16px; opacity:.85; max-width:480px; margin:0 auto 40px; line-height:1.7;}
+  .visit .details{
+    display:flex; justify-content:center; gap:60px; margin-top:60px; flex-wrap:wrap; 
+  }
+  .visit .details div{font-size:13px; letter-spacing:1px; opacity:.85;}
+  .visit .details b{display:block; font-family:var(--serif); font-style:italic; font-size:18px; margin-bottom:8px; color:#e8a37c;}
+  @media(max-width:600px){
+    .visit .details{gap: 30px; flex-direction: column;}
+  }
+
+  footer{
+    padding:34px 6vw; display:flex; justify-content:space-between; align-items:center;
+    font-size:12px; letter-spacing:1px; opacity:.6; flex-wrap:wrap; gap:14px;
+  }
+
+  ::selection{background:var(--rust); color:var(--paper);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Banyan Tree Cafe</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <video class="hero-video" src="videoplaybackB1.mp4" poster="Bsitting1.webp" autoplay loop muted playsinline></video>
+  <div class="hero-overlay"></div>
+  
+  <div class="hero-inner">
+    <span class="pov-text">POV: Café Inside A<br>Century Old Ice Factory</span>
+    <div class="eyebrow">Ballard Estate · Fort</div>
+    <h1 class="title">History<br>beneath the<br><em>branches.</em></h1>
+    <p class="hero-sub">Tucked inside a 140-year-old former ice factory. Sunlight, exposed brick, specialty Arabica, and clean, honest food under a magnificent banyan tree.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn solid">View Menu</a>
+      <a href="#visit" class="btn ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img">
+      <img src="Bsitting2.jpg" alt="Banyan Tree Cafe courtyard seating">
+    </div>
+    <div class="about-text">
+      <span class="tag">Our Story</span>
+      <h2 class="h-serif" style="margin-bottom:26px;">Art, History, and Great Food.</h2>
+      <p>Located in the heart of Mumbai's historic Ballard Estate, The Banyan Tree Café is nestled within IF.BE—a meticulously restored 140-year-old former ice factory. Where an ice-cooling coil once sat, you'll now find an open-to-sky courtyard and a tranquil, nature-infused space.</p>
+      <p>With large exposed brick walls and a magnificent banyan tree watching over the tables, our open kitchen serves up a balance of health and indulgence. From our 100% Arabica specialty coffee brewed on a sleek Carimali Bubble machine to fresh, thoughtful plates—every dish tells a story.</p>
+      <div class="stat-row">
+        <!-- Font size adjusted slightly so it fits neatly without overflowing -->
+        <div class="stat"><b style="font-size: 28px; line-height: 1.1; margin-bottom: 4px;">Ballard Estate,<br>Fort</b><span>Location</span></div>
+        <div class="stat"><b>8am–10:30pm</b><span>Everyday</span></div>
+        <div class="stat"><b>4.4★</b><span>Zomato Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">The Menu</span>
+        <h2 class="h-serif" style="color:var(--paper)">A blend of thoughtful flavors.</h2>
+      </div>
+      <p class="section-note" style="color:var(--paper); opacity:.6;">Honest, simple cooking at its best. From healthy salads to signature bakes and specialty coffee.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div>
+        <div class="menu-cat">
+          <h3>Coffee &amp; Beverages</h3>
+          <div class="menu-item">
+            <div><div class="mi-name">100% Arabica Espresso</div><div class="mi-desc">Dope Coffee Roasters, brewed on Slayer</div></div>
+            <div class="mi-price">₹180</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Cinnamon Cold Brew</div><div class="mi-desc">Slow-steeped, lightly spiced</div></div>
+            <div class="mi-price">₹280</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Cloud Nine Smoothie</div><div class="mi-desc">Creamy, signature blend</div></div>
+            <div class="mi-price">₹350</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Fresh Watermelon Juice</div><div class="mi-desc">100% fresh, pressed to order</div></div>
+            <div class="mi-price">₹320</div>
+          </div>
+        </div>
+
+        <div class="menu-cat">
+          <h3>All-Day Breakfast &amp; Brunch</h3>
+          <div class="menu-item">
+            <div><div class="mi-name">Avocado Toast</div><div class="mi-desc">Sliced avocado and guacamole, sourdough, chilli salt</div></div>
+            <div class="mi-price">₹590</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Churro Waffles</div><div class="mi-desc">Cinnamon sugar-dusted, sweet indulgence</div></div>
+            <div class="mi-price">₹520</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Bruleed French Toast</div><div class="mi-desc">Crisp caramelized top, fluffy center</div></div>
+            <div class="mi-price">₹450</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="menu-cat">
+          <h3>Salads &amp; Small Plates</h3>
+          <div class="menu-item">
+            <div><div class="mi-name">Trip to Chinatown Salad</div><div class="mi-desc">Crisp, coriander root dressing, crushed peanuts</div></div>
+            <div class="mi-price">₹450</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">When in Italy Burrata Salad</div><div class="mi-desc">Fresh burrata, tomatoes, balsamic drizzle</div></div>
+            <div class="mi-price">₹480</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Corn Ribs</div><div class="mi-desc">Steamed and flame-roasted, spicy tomato</div></div>
+            <div class="mi-price">₹375</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Caprese Toast</div><div class="mi-desc">Fresh focaccia, baby mozzarella, pesto</div></div>
+            <div class="mi-price">₹425</div>
+          </div>
+        </div>
+
+        <div class="menu-cat">
+          <h3>Sandwiches &amp; Pastas</h3>
+          <div class="menu-item">
+            <div><div class="mi-name">BTC Sandwich</div><div class="mi-desc">Fresh hummus, zucchini, roasted peppers</div></div>
+            <div class="mi-price">₹500</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Smoked Chicken &amp; Cheddar</div><div class="mi-desc">Sliced smoked chicken, cheddar melt</div></div>
+            <div class="mi-price">₹580</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Bombay Sandwich</div><div class="mi-desc">Tomato, beetroot, potato, green chutney, ciabatta</div></div>
+            <div class="mi-price">₹490</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="mi-name">Rigatoni Pesto</div><div class="mi-desc">Fresh basil pesto, parmesan, olive oil</div></div>
+            <div class="mi-price">₹650</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Gallery</span>
+        <h2 class="h-serif">A feel for the room.</h2>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure><img src="Bdrink.jpg" alt="Signature Banyan Tree Cafe coffee cup"></figure>
+      <figure><img src="Bfood1.jpg" alt="Fresh side salad option"></figure>
+      <figure><img src="Bfood2.jpg" alt="Berry topped cheesecake dessert slice"></figure>
+      <figure><img src="Bfood3.jpg" alt="Caprese salad appetizer toast platter"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:var(--paper-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Word on the Street</span>
+        <h2 class="h-serif">What guests are saying.</h2>
+      </div>
+    </div>
+    <div class="reviews-wrap">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Lovely place under the banyan tree. Great healthy food & tasty too. Very rustic ambiance."</p>
+        <div class="who">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The food was absolutely delicious and the ambience was just perfect. The avocado on toast was fresh and flavorful!"</p>
+        <div class="who">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p class="quote">"Beautiful architecture and an open-to-sky courtyard. Best place to relax with a great cup of coffee in Ballard Estate."</p>
+        <div class="who">— Food Blogger</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">Come By</span>
+    <h2>We'll save you a seat.</h2>
+    <p>7-9, Calicut Street, Ballard Estate, Fort, Mumbai<br>
+      <a href="tel:+919619033000" style="color:#e8a37c; font-weight: 500; font-family: var(--serif); font-style: italic; letter-spacing: 0.5px;">+91 96190 33000</a>
+    </p>
+    <a href="https://www.zomato.com/mumbai/banyan-tree-cafe-fort/order" target="_blank" class="btn solid" style="margin-top: 15px;">Order on Zomato</a>
+    <div class="details">
+      <div><b>Timings</b>Mon – Sun, 8 AM – 10:30 PM</div>
+      <div><b>For Two</b>₹900 approx.</div>
+      <div style="max-width: 280px; margin: 0 auto;"><b>Cuisines</b>Lebanese, Healthy Food, Sandwich, Continental, Coffee, Beverages, Burger, Desserts</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Banyan Tree Cafe, Fort</div>
+  <div>Ballard Estate, Mumbai</div>
+</footer>
+
+</body>
+</html>
